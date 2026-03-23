@@ -1,0 +1,243 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    border:#000;
+    font-family:sans-serif;
+}
+.container{
+    background: radial-gradient(circle at top, #1d2671, #000);
+    padding:10px;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+.Ludo {
+  width: 600px;
+  height: 600px;
+  max-width: 600px;
+  max-height: 600px;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  border: 4px solid black;
+}
+
+#Roll{
+    position:absolute;
+    bottom:20px;
+    right:50%;
+    left:47%;
+    width:80px;
+    height:40px;
+    background:white;
+    transition:all 0.3s;
+
+}
+#Roll:hover{
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(255,255,255,0.75);
+}
+.red-home{
+    grid-row:10/16;
+    grid-column:1/7;
+    background:#f44336;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    outline:2px solid black;
+}
+.green-home{
+    grid-row: 10/16;
+    grid-column: 10/16;
+    background:#4caf50;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    outline:2px solid black;
+}
+.yellow-home{
+    grid-column:10/16;
+    grid-row:1/7;
+    background:#ffeb3b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    outline:2px solid black;
+}
+.blue-home{
+    grid-column:1/7;
+    grid-row:1/7;
+    background:#2196f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    outline:2px solid black;
+}
+.home{
+    grid-row:7/10;
+    grid-column:7/10;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    grid-template-rows:repeat(2,1fr);
+}
+.triangle{
+    width:100%;
+    height:100%;
+}
+.bottom{
+    grid-row:2/3;
+    grid-column:1/3;
+    outline:2px solid black;
+}
+.red{
+    clip-path:polygon(50% 0,0 100%,100% 100%);
+    background:#f44336;
+}
+.top{
+    grid-row:1/2;
+    grid-column:1/3;
+}
+.yellow{
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    background:#ffeb3b;
+}
+.right{
+    grid-row:1/3;
+    grid-column:2/3;
+}
+.green{
+    clip-path:polygon(100% 0,0 50%,100% 100%);
+    background:#4caf50;
+}
+.left{
+    grid-row:1/3;
+    grid-column:1/2;
+}
+.blue{
+    clip-path:polygon(0 0,100% 50%,0 100%);
+    background:#2196f3;
+}
+.inner {
+    padding: 12px;
+    background: white;
+    width: 75%;
+    height: 75%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    box-sizing: border-box;
+    justify-items: center; /* Center items horizontally */
+    align-items: center;    /* Center items vertically */
+    gap: 0; /* Remove the gap that shows the white background */
+}
+/* Update all four (red, green, yellow, blue) home positions */
+.token-position-red-home, 
+.token-position-green-home, 
+.token-position-yellow-home, 
+.token-position-blue-home {
+    width: 40px;      /* Fixed size for the circle */
+    height: 40px;
+    margin: auto;     /* This centers them perfectly in the grid cell */
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1); /* Lighter border for a cleaner look */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.05); /* Very light grey so the token stands out */
+}
+.path-cell {
+  border: 1px solid black;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  min-width: 35px;
+  min-height: 35px;
+  user-select: none;
+  position: relative;
+  z-index: 10;
+
+  /* NEW: make each cell occupy exactly ONE track */
+  grid-row: auto;        /* start row = end row (one line height) */
+  grid-column: auto;     /* start column = end column */
+}
+/* --- High-Visibility Tokens --- */
+.token {
+    width: 35px;
+    height: 45px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent !important; /* Force background to be transparent */
+    z-index: 100;
+    cursor: pointer;
+    filter: drop-shadow(0 4px 2px rgba(0,0,0,0.3));
+}
+
+/* Link your specific image files here */
+/* Change .red to .token.red to make it specific only to tokens */
+.token.red { 
+    background-image: url('images/red.png'); 
+    clip-path: none; /* Force remove the triangle shape */
+}
+
+.token.blue { 
+    background-image: url('images/blue.png'); 
+    clip-path: none; 
+}
+
+.token.yellow { 
+    background-image: url('images/yellow.png'); 
+    clip-path: none; 
+}
+
+.token.green { 
+    background-image: url('images/green.png'); 
+    clip-path: none; 
+}
+
+/* Hover effect to make it feel interactive */
+.token:hover {
+    transform: scale(1.2) translateY(-5px);
+    filter: drop-shadow(0 8px 5px rgba(0,0,0,0.3));
+}
+#diceValue {
+    position: absolute;
+    bottom: 80px; /* Position it above the Roll button */
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+    pointer-events: none; /* So it doesn't block clicks */
+}
+/* Fix for tokens appearing anywhere */
+.token {
+    position: relative;
+    z-index: 1000 !important; /* Higher than path cells */
+    pointer-events: auto;
+}
+
+/* Ensure path cells don't swallow the grid */
+.path-cell {
+    border: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Visual cue for whose turn it is */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0px yellow; }
+    50% { transform: scale(1.2); box-shadow: 0 0 15px yellow; }
+    100% { transform: scale(1); box-shadow: 0 0 0px yellow; }
+}
